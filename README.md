@@ -1,18 +1,17 @@
-# 🐕 SeattleDoge
+# SeattleDoge
 
 > *such website, much Seattle, very aesthetic* ✨
 
 [![Website](https://img.shields.io/badge/Website-Live-brightgreen)](https://seattledoge.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Made with](https://img.shields.io/badge/Made%20with-💖-red)](https://github.com/Manaiakalani/SeattleDoge)
 
-## 🌟 What's This All About?
+## What's This All About?
 
 SeattleDoge is a visual love letter to the Emerald City, combining the internet's favorite meme dog with Seattle's iconic vibe. It's a 5-page interactive web experience featuring a Tokyo Night design system, dynamic topographic patterns, smooth gradients, and 5 hidden easter eggs to discover.
 
 ![Seattle Doge landing page](docs/screenshot.png)
 
-### ✨ Features That Actually Slap
+### Features That Actually Slap
 - 🎨 **Tokyo Night Design System**: SVG topographic background, ambient orbs, Syne & Space Grotesk typography
 - 📄 **5 Interactive Pages**: Landing → Doge Found → The City → The Vibes → Roadmap
 - 🥚 **5 Hidden Easter Eggs**: Console art, title click, coffee counter, Konami code, patience timer
@@ -20,7 +19,7 @@ SeattleDoge is a visual love letter to the Emerald City, combining the internet'
 - ♿ **Accessible**: Skip-to-content, ARIA live regions, focus styles, prefers-reduced-motion
 - ⚡ **Lightning Fast**: Pure vanilla HTML/CSS/JS, font preconnect, lazy loading
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone this beauty
@@ -30,10 +29,10 @@ cd SeattleDoge
 # Serve locally (any of these work)
 python -m http.server 8000
 npx serve -s .
-# Or just open index.html in your browser 🤷‍♀️
+# Or just open index.html in your browser
 ```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend**: Vanilla HTML5, CSS3, JavaScript (no build step, no frameworks)
 - **Design**: Tokyo Night palette, CSS gradients, SVG topographic patterns
@@ -41,7 +40,7 @@ npx serve -s .
 - **Animations**: CSS keyframes + IntersectionObserver for scroll-triggered effects
 - **Analytics**: Self-hosted privacy-friendly analytics
 
-## 🎮 Easter Egg Hints
+## Easter Egg Hints
 
 There are **5 easter eggs** hidden throughout the site. Each one unlocks a new page:
 
@@ -53,7 +52,7 @@ There are **5 easter eggs** hidden throughout the site. Each one unlocks a new p
 | 4 | 🎮 ↑↑↓↓←→←→BA | The Vibes |
 | 5 | ⏰ Just wait around... | Roadmap |
 
-## 🎨 The Aesthetic
+## The Aesthetic
 
 - **Tokyo Night Palette**: Deep navy (#1a1b26), slate blues (#6b8cce), coral (#f47f78), gold (#f5d547)
 - **SVG Topography**: Repeating contour line pattern as a fixed background
@@ -61,26 +60,24 @@ There are **5 easter eggs** hidden throughout the site. Each one unlocks a new p
 - **Gradient Text**: Each page has unique gradient headings
 - **Card System**: Frosted glass cards with hover glow and tag pills
 
-## 📱 Connect
+## Connect
 
 - 🐦 [Twitter](https://twitter.com/manaiakalani) - Updates and Seattle tech vibes
 - 💼 [LinkedIn](https://linkedin.com/in/manaiakalani) - Professional networking
 - 🌐 [Live Site](https://seattledoge.com/) - See it in action
 
-## 📊 Project Stats
+## Project Stats
 
 - **Launch Date**: 2025
 - **Easter Eggs**: 5 (can you find them all?)
 - **Coffee Consumed**: Immeasurable ☕
 - **Frameworks Used**: 0 (vanilla gang 🍦)
 
-## 📜 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
-
-**Made with 💖 in Seattle, WA** | *Where the coffee is strong and the code is stronger*
 
 > *"In a world full of websites, be a SeattleDoge"* 🐕‍🦺
 
