@@ -1,9 +1,17 @@
-# SeattleDoge
-
-> *such website, much Seattle, very aesthetic* ✨
-
-[![Website](https://img.shields.io/badge/Website-Live-brightgreen)](https://seattledoge.com/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<div align="center">
+  <img src="favicon.png" alt="SeattleDoge logo" width="96" />
+  <h1>SeattleDoge</h1>
+  <p><strong><em>such website, much Seattle, very aesthetic</em> ✨</strong></p>
+  <p>
+    <a href="https://seattledoge.com/"><img src="https://img.shields.io/badge/Website-Live-brightgreen" alt="Website" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" /></a>
+  </p>
+  <p>
+    <a href="#quick-start">Quick Start</a> &middot;
+    <a href="#tech-stack">Tech Stack</a> &middot;
+    <a href="#license">License</a>
+  </p>
+</div>
 
 ## What's This All About?
 
