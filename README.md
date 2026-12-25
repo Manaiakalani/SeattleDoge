@@ -8,7 +8,11 @@
   </p>
   <p>
     <a href="#quick-start">Quick Start</a> &middot;
+    <a href="#features-that-actually-slap">Features</a> &middot;
+    <a href="#easter-egg-hints">Easter Eggs</a> &middot;
+    <a href="#project-structure">Project structure</a> &middot;
     <a href="#tech-stack">Tech Stack</a> &middot;
+    <a href="#testing-and-deployment">Testing and deployment</a> &middot;
     <a href="#license">License</a>
   </p>
 </div>
@@ -19,13 +23,17 @@ SeattleDoge is a visual love letter to the Emerald City, combining the internet'
 
 ![Seattle Doge landing page](docs/screenshot.png)
 
+The "5 pages" are sections inside one `index.html` (landing, doge, city, vibes, roadmap), switched client-side by `script.js` with a fade/slide transition and no router or reload.
+
 ### Features That Actually Slap
-- 🎨 **Tokyo Night Design System**: SVG topographic background, ambient orbs, Syne & Space Grotesk typography
+
+- 🎨 **Tokyo Night Design System**: SVG topographic background, ambient orbs, Syne & Space Grotesk typography, Comic Neue doge bubbles
 - 📄 **5 Interactive Pages**: Landing → Doge Found → The City → The Vibes → Roadmap
-- 🥚 **5 Hidden Easter Eggs**: Console art, title click, coffee counter, Konami code, patience timer
+- 🥚 **5 Hidden Easter Eggs**: Console art, title click, coffee counter, Konami code, patience timer — with a `1/5` → `5/5` progress badge and a final "Doggo Hunter" alert when all five are found
+- 🎯 **Playful interactions**: a "click me for surprises" button that cycles random messages, glowing social icons, scroll-revealed roadmap items, and a rocket/moon animation on the Roadmap page
 - 📱 **Fully Responsive**: Looks fire on everything from your phone to your ultrawide monitor
-- ♿ **Accessible**: Skip-to-content, ARIA live regions, focus styles, prefers-reduced-motion
-- ⚡ **Lightning Fast**: Pure vanilla HTML/CSS/JS, font preconnect, lazy loading
+- ♿ **Accessible**: Skip-to-content link, ARIA live regions, focus styles, prefers-reduced-motion
+- ⚡ **Lightning Fast**: Pure vanilla HTML/CSS/JS, font preconnect, lazy loading, no build step
 
 ## Quick Start
 
@@ -35,18 +43,21 @@ git clone https://github.com/Manaiakalani/SeattleDoge.git
 cd SeattleDoge
 
 # Serve locally (any of these work)
-python -m http.server 8000
+python3 -m http.server 8000
 npx serve -s .
 # Or just open index.html in your browser
 ```
+
+There is no install or build step; the site is three files (`index.html`, `styles.css`, `script.js`) plus static assets. Open the printed local URL (for example <http://localhost:8000>).
 
 ## Tech Stack
 
 - **Frontend**: Vanilla HTML5, CSS3, JavaScript (no build step, no frameworks)
 - **Design**: Tokyo Night palette, CSS gradients, SVG topographic patterns
-- **Typography**: Syne (headings), Space Grotesk (body), Comic Neue (doge bubbles)
-- **Animations**: CSS keyframes + IntersectionObserver for scroll-triggered effects
-- **Analytics**: Self-hosted privacy-friendly analytics
+- **Typography**: Syne (headings), Space Grotesk (body), Comic Neue (doge bubbles), loaded from Google Fonts
+- **Animations**: CSS keyframes + IntersectionObserver for scroll-triggered effects; `prefers-reduced-motion` handling in CSS
+- **Analytics**: Self-hosted privacy-friendly Rybbit script from `analytics.manaiakalani.info`
+- **Hosting**: Azure Static Web Apps via GitHub Actions
 
 ## Easter Egg Hints
 
@@ -54,11 +65,13 @@ There are **5 easter eggs** hidden throughout the site. Each one unlocks a new p
 
 | # | Hint | Unlocks |
 |---|------|---------|
-| 1 | 🖥️ Open your dev tools... | Auto-discovered |
+| 1 | 🖥️ Open your dev tools... | Auto-discovered (console doge art) |
 | 2 | 🖱️ The big text is clickable | Doge Found |
 | 3 | ☕ Need more coffee? Click it 5 times | The City |
 | 4 | 🎮 ↑↑↓↓←→←→BA | The Vibes |
-| 5 | ⏰ Just wait around... | Roadmap |
+| 5 | ⏰ Just wait around for 30 seconds... | Roadmap |
+
+The progress badge starts at `1/5` because the console egg counts as found on load. Discovery state lives in memory only, so a reload resets progress.
 
 ## The Aesthetic
 
@@ -67,6 +80,33 @@ There are **5 easter eggs** hidden throughout the site. Each one unlocks a new p
 - **Ambient Orbs**: Blurred color circles for depth
 - **Gradient Text**: Each page has unique gradient headings
 - **Card System**: Frosted glass cards with hover glow and tag pills
+
+## Project Structure
+
+```
+SeattleDoge/
+├── index.html              # Single-page app shell with 5 page sections + footer
+├── styles.css              # Tokyo Night design system, layout, animations
+├── script.js               # Page switching, easter eggs, animations, rocket launch
+├── 404.html                # Doge-themed 404 page
+├── favicon.png             # Site favicon
+├── robots.txt              # Search engine config
+├── docs/screenshot.png     # README screenshot
+├── .well-known/security.txt # RFC 9116 security contact
+├── .github/workflows/      # Azure Static Web Apps deploy workflow
+├── LICENSE                 # MIT License
+└── README.md               # You are here! 📍
+```
+
+### How it works
+
+`script.js` keeps a `discovered` map and increments `easterEggCount` through `discoverEgg(key, message, pageTo)`, which updates the badge, logs a styled console message, and calls `showPage(pageTo)` after a 400ms delay. Page navigation uses `data-goto` buttons and toggles the `.active` class on `.page` sections. The coffee counter, Konami buffer, and 30-second patience timer all feed the same discovery function. The Roadmap page calls `launchRocket()` to restart the rocket/moon CSS animation each time you enter it.
+
+## Testing and Deployment
+
+There is no automated test suite or lint script. [`.github/workflows/azure-static-web-apps-agreeable-water-019be0f1e.yml`](.github/workflows/azure-static-web-apps-agreeable-water-019be0f1e.yml) deploys the repository root to Azure Static Web Apps on pushes to `main` and manages pull-request previews, skipping Dependabot runs. It expects the `AZURE_STATIC_WEB_APPS_API_TOKEN_AGREEABLE_WATER_019BE0F1E` secret.
+
+To verify locally, open the site and test each page transition, all five easter eggs (console open, title click, five coffee clicks, Konami code, 30-second wait), the surprise button, mobile layout, and reduced-motion mode.
 
 ## Connect
 
@@ -81,6 +121,14 @@ There are **5 easter eggs** hidden throughout the site. Each one unlocks a new p
 - **Coffee Consumed**: Immeasurable ☕
 - **Frameworks Used**: 0 (vanilla gang 🍦)
 
+## Troubleshooting and limitations
+
+- **Easter egg progress resets on reload**: discovery is tracked in a JavaScript object, not `localStorage`.
+- **The patience egg takes 30 seconds**: stay on the page without closing the tab; the timer starts on `DOMContentLoaded`.
+- **Fonts and analytics need network access**: Google Fonts and the Rybbit script are external requests; offline the page falls back to system fonts and analytics simply does not load.
+- **Direct file opening**: the site works from `file://`, but a local server matches the deployed paths better (especially the 404 page).
+- **No backend or CMS**: all copy, links, and social URLs live in `index.html`; edit the markup to change them.
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
@@ -90,18 +138,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 > *"In a world full of websites, be a SeattleDoge"* 🐕‍🦺
 
 ---
-
-**File Structure:**
-```
-SeattleDoge/
-├── index.html          # 5-page SPA with hidden ASCII art easter egg
-├── styles.css          # Tokyo Night design system
-├── script.js           # Page routing, 5 easter eggs, animations
-├── 404.html            # Doge-themed 404 page
-├── favicon.png         # Site favicon
-├── robots.txt          # Search engine config
-├── LICENSE             # MIT License
-└── README.md           # You are here! 📍
-```
 
 *P.S. - View the page source for a doge surprise, and check the console for another one* 😉
