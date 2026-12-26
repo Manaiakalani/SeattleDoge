@@ -13,13 +13,14 @@
     <a href="#project-structure">Project structure</a> &middot;
     <a href="#tech-stack">Tech Stack</a> &middot;
     <a href="#testing-and-deployment">Testing and deployment</a> &middot;
+    <a href="#contributing">Contributing</a> &middot;
     <a href="#license">License</a>
   </p>
 </div>
 
 ## What's This All About?
 
-SeattleDoge is a visual love letter to the Emerald City, combining the internet's favorite meme dog with Seattle's iconic vibe. It's a 5-page interactive web experience featuring a Tokyo Night design system, dynamic topographic patterns, smooth gradients, and 5 hidden easter eggs to discover.
+**SeattleDoge is a free, Tokyo Night-themed interactive love letter to Seattle starring the doge meme.** It's a 5-page web experience with dynamic topographic patterns, smooth gradients, and 5 hidden easter eggs to discover, live at [seattledoge.com](https://seattledoge.com/).
 
 ![Seattle Doge landing page](docs/screenshot.png)
 
@@ -91,7 +92,8 @@ SeattleDoge/
 ├── 404.html                # Doge-themed 404 page
 ├── favicon.png             # Site favicon
 ├── robots.txt              # Search engine config
-├── docs/screenshot.png     # README screenshot
+├── sitemap.xml             # Sitemap for https://seattledoge.com/
+├── docs/screenshot.png     # README and social preview screenshot
 ├── .well-known/security.txt # RFC 9116 security contact
 ├── .github/workflows/      # Azure Static Web Apps deploy workflow
 ├── LICENSE                 # MIT License
@@ -128,6 +130,17 @@ To verify locally, open the site and test each page transition, all five easter 
 - **Fonts and analytics need network access**: Google Fonts and the Rybbit script are external requests; offline the page falls back to system fonts and analytics simply does not load.
 - **Direct file opening**: the site works from `file://`, but a local server matches the deployed paths better (especially the 404 page).
 - **No backend or CMS**: all copy, links, and social URLs live in `index.html`; edit the markup to change them.
+
+## SEO and sharing
+
+- Canonical URL, Open Graph, and Twitter Card metadata all point at `https://seattledoge.com/`, with `docs/screenshot.png` as the share image.
+- `robots.txt` allows search engines, blocks AI-training and aggressive SEO crawlers, and points to `sitemap.xml`.
+- `index.html` includes JSON-LD `WebSite` structured data; `404.html` is marked `noindex`.
+- Azure Static Web Apps serves the repository root, so these files deploy with the site.
+
+## Contributing
+
+Issues and pull requests are welcome in [Manaiakalani/SeattleDoge](https://github.com/Manaiakalani/SeattleDoge/issues). Keep the site dependency-free, test your change locally (all five easter eggs included), and update this README when behavior changes.
 
 ## License
 
